@@ -1,0 +1,392 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Тренажёр на have</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Тренажёр BezUchebnika: когда в английском нужен have (Present Perfect), а когда нет (Past Simple).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@700;800;900&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Тема: тёмная по выбору, как «Ловушки с to be». Layout: этажи на всю ширину. Шапка и шпаргалка тёмные, тренажёр на светлом этаже, финал голубой */
+:root{
+  --bg:#111111; --surface:#1A1B1E; --surface-2:#232529; --line:#34373D;
+  --fg:#F2F0EC; --muted:#9A978F; --accent:#85B7EB; --accent-ink:#0D1824;
+  --ok:#9FD3AA; --bad:#EBA79C; --btn-bg:#85B7EB; --btn-fg:#0D1824;
+  --display:'Fira Sans Extra Condensed','Arial Narrow',Arial,sans-serif;
+  --body:'Golos Text',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:#111111}
+.in{max-width:720px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.d{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:1;letter-spacing:.005em}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0}
+.hl{color:var(--accent)}
+button{font:inherit}
+
+.floor{background:var(--bg);color:var(--fg);padding-block:56px 72px;scroll-margin-top:60px}
+.floor .in{display:grid;gap:24px}
+.floor .in>*{min-width:0}
+.light{--bg:#ECE9E2;--surface:#FFFFFF;--surface-2:#E0DCD3;--line:#C9C4B8;--fg:#141414;--muted:#6A675F;--accent:#2F6EAD;--accent-ink:#FFFFFF;--ok:#2E7D47;--bad:#B24A3A;--btn-bg:#141414;--btn-fg:#F2F0EC;color-scheme:light}
+.fhead{display:grid;gap:10px}
+.fhead h2{font-size:clamp(44px,11vw,72px)}
+.fhead p{font-size:17px;color:var(--muted);max-width:32em}
+
+/* шапка */
+.top{display:flex;justify-content:flex-end;gap:12px;padding-top:28px}
+.toplink{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+.toplink:hover,.toplink:focus-visible{color:var(--accent);border-color:var(--accent);outline:none}
+.hero{padding-block:32px 40px;display:grid;gap:22px}
+.hero>*{min-width:0}
+.hero h1{font-size:clamp(56px,15vw,128px)}
+.hero h1 .hl{display:block}
+.hero h1 .l2{display:block;text-transform:none}
+.hero h1 .l2 .hl{display:inline}
+.lead{font-size:19px;max-width:30em}
+.vid{display:grid;gap:10px;text-decoration:none;background:#ECE9E2;color:#141414;padding:20px 18px}
+.vid .mono{color:#2F6EAD;font-weight:600}
+.vid .mono .min{color:#6A675F;font-weight:500}
+.vid .vt{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(28px,7.5vw,38px);line-height:1.05}
+.vid .vgo{justify-self:start;background:#111111;color:#85B7EB;font-weight:600;font-size:15px;padding:10px 16px;margin-top:4px}
+.vid:hover .vgo,.vid:focus-visible .vgo{color:#F2F0EC}
+.vid:focus-visible{outline:2px solid #85B7EB;outline-offset:3px}
+
+/* навигация */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#111111;border-bottom:1px solid #34373D}
+.nav .in{display:flex;gap:6px;padding-block:10px;overflow-x:auto;scrollbar-width:none}
+.nav .in::-webkit-scrollbar{display:none}
+.nav a{flex:none;font-family:var(--display);font-weight:800;font-size:20px;text-decoration:none;color:#F2F0EC;border:1.5px solid #34373D;height:40px;display:grid;place-items:center;padding:0 14px;text-transform:uppercase}
+.nav a:hover,.nav a:focus-visible{border-color:#85B7EB;color:#85B7EB;outline:none}
+
+/* формула */
+.rule{background:var(--surface);padding:22px 18px;display:grid;gap:16px}
+.rule .rq{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(32px,8.5vw,46px);line-height:1.05}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ab>div{display:grid;gap:6px;align-content:start;border-top:3px solid var(--line);padding-top:10px}
+.ab>div.yes{border-color:var(--accent)}
+.ab b{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:26px;line-height:1.05}
+.ab .yes b{color:var(--accent)}
+.ab span{font-size:15px}
+.ab i{font-style:normal;font-weight:600;font-size:15px;color:var(--muted)}
+
+/* шпаргалка */
+.cheat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cheat>div{display:grid;gap:8px;align-content:start}
+.cheat h3{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:28px;line-height:1.05;border-bottom:3px solid var(--fg);padding-bottom:8px}
+.cheat .yes h3{color:var(--accent);border-color:var(--accent)}
+.cheat ul{list-style:none;margin:0;padding:0;display:grid}
+.cheat li{padding:8px 0;border-bottom:1px solid var(--line);display:grid;gap:1px}
+.cheat li b{font-weight:600;font-size:17px}
+.cheat li span{font-size:14px;color:var(--muted)}
+.note{font-size:15px;color:var(--muted);max-width:34em}
+.note b{color:var(--fg);font-weight:600}
+.tls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tlc{background:var(--surface);padding:16px 14px;display:grid;gap:8px;align-content:start}
+.tlc.yes .mono{color:var(--accent)}
+.tlc svg{width:100%;height:auto;display:block;overflow:visible}
+.tlc p{font-size:15px;color:var(--muted)}
+.tlc p b{color:var(--fg);font-weight:600}
+.tlc .ax{stroke:var(--line);stroke-width:4}
+.tlc .now{stroke:var(--accent);stroke-width:6}
+.tlc .tn{fill:var(--accent);font-size:26px;font-family:var(--body)}
+.tlc .tm,.tlc .tl1{fill:var(--muted);font-size:26px;font-family:var(--body)}
+.tlc .tl1{fill:var(--fg)}
+.tlc .ta{fill:var(--accent);font-size:28px;font-family:var(--body)}
+.tlc .tg{fill:var(--muted);font-size:26px;font-family:var(--body)}
+.tlc .dt{fill:var(--fg)}
+.tlc .arc{fill:none;stroke:var(--accent);stroke-width:6;stroke-dasharray:100;stroke-dashoffset:0}
+.tlc .arcH{fill:none;stroke:var(--accent);stroke-width:6}
+.tlc .gap{stroke:var(--muted);stroke-width:4;stroke-dasharray:10 10}
+@media (prefers-reduced-motion:no-preference){.tlc .arc{animation:draw 1.4s ease-out .3s both}.tlc .arcH{animation:show .2s linear 1.6s both}@keyframes draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}@keyframes show{from{opacity:0}to{opacity:1}}}
+@media (max-width:460px){.cheat,.ab,.tls{grid-template-columns:1fr}}
+
+/* тренажёр */
+.card{background:var(--surface);padding:22px 18px 24px;display:grid;gap:18px}
+.card>*{min-width:0}
+.qtop{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.bar{height:6px;background:var(--surface-2)}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.scene{font-size:16px;color:var(--muted)}
+.qru{font-family:var(--display);font-weight:800;font-size:clamp(32px,8.5vw,46px);line-height:1.08;text-transform:uppercase}
+.opts{display:grid;gap:8px}
+.opt{font-weight:600;font-size:19px;text-align:left;padding:14px 14px;cursor:pointer;border:1.5px solid var(--line);background:transparent;color:var(--fg);line-height:1.3}
+.opt:hover{border-color:var(--fg)}
+.opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.opt.right{background:#D3E7D6;border-color:#4E8B5E;color:#163A20}
+.opt.wrong{background:#F1D6D0;border-color:#B5594A;color:#5C1D12}
+.opt[disabled]{cursor:default}
+.fb{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:14px}
+.fbl{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.fb.ok .fbl{color:var(--ok)} .fb.no .fbl{color:var(--bad)}
+.fb p{font-size:16px;line-height:1.5}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{font-weight:600;font-size:15px;padding:10px 16px;cursor:pointer;border:1.5px solid var(--fg);background:transparent;color:var(--fg)}
+.btn.primary{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-fg)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.say{width:40px;height:40px;flex:none;border:1.5px solid var(--line);background:transparent;color:var(--fg);display:grid;place-items:center;cursor:pointer;padding:0}
+.say:hover,.say:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+.say.on{border-color:var(--accent);color:var(--accent)}
+.say svg{width:18px;height:18px}
+.score{font-family:var(--display);font-weight:900;font-size:clamp(64px,18vw,110px);line-height:.9}
+.score span{color:var(--accent)}
+.misses{display:grid;border-top:1px solid var(--line)}
+.misses div{display:grid;gap:1px;padding:10px 0;border-bottom:1px solid var(--line)}
+.misses b{font-weight:600;font-size:17px}
+.misses span{font-size:14px;color:var(--muted)}
+
+/* диалоги */
+.dlg{background:var(--surface);padding:20px 18px;display:grid;gap:14px}
+.dlg>*{min-width:0}
+.line{display:grid;gap:8px}
+.who{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.line .ru{font-size:18px;font-weight:500}
+.line .opts .opt{font-size:17px;padding:11px 12px}
+.line.locked{opacity:.35;pointer-events:none}
+.dlg .fb p{font-size:15px}
+
+/* финал */
+.cta{background:#85B7EB;color:#0D1824;padding-block:56px 64px}
+.cta .in{display:grid;gap:14px}
+.cta h3{font-size:clamp(38px,10vw,56px)}
+.cta p{max-width:32em}
+.cta a{color:inherit;font-weight:600}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+</style>
+
+<div id="app">
+  <div class="in">
+    <div class="top"><a class="mono toplink" href="https://t.me/BezUchebnika" target="_blank" rel="noopener">BezUchebnika ↗</a></div>
+    <header class="hero">
+      <h1 class="d">Тренажёр<span class="l2">на <span class="hl">have</span></span></h1>
+      <p class="lead">Когда он нужен, а когда нет. I ate или I've eaten, I worked или I've worked.</p>
+      <a class="vid" data-video href="#" target="_blank" rel="noopener">
+        <span class="mono">Сначала посмотрите видео <span class="min">· 9 минут</span></span>
+        <span class="vt">I ate или I've eaten?</span>
+        <span class="vd" style="font-size:15px;line-height:1.5;color:#3A3833">Объясняю, почему «я поел» можно сказать двумя способами и как за секунду понять, нужен have или нет.</span>
+        <span class="vgo">Смотреть на YouTube ↗</span>
+      </a>
+    </header>
+  </div>
+
+  <nav class="nav" aria-label="Разделы"><div class="in"><a href="#rule">Шпаргалка</a><a href="#train">Тренажёр</a></div></nav>
+
+  <section class="floor" id="rule">
+    <div class="in">
+      <div class="fhead"><h2 class="d">Шпаргалка</h2></div>
+      <div class="rule">
+        <span class="mono">Перед фразой о прошлом спросите себя</span>
+        <div class="rq">Есть связь с сегодняшним днём?</div>
+        <div class="ab">
+          <div class="yes"><b>Да</b><span>нужен have</span><i>I've worked here for three years.</i></div>
+          <div><b>Нет</b><span>без have</span><i>I worked a lot yesterday.</i></div>
+        </div>
+      </div>
+      <div class="tls">
+        <div class="tlc yes">
+          <span class="mono">С have · связь с сегодня есть</span>
+          <svg viewBox="0 0 640 190" role="img" aria-label="Действие в прошлом связано дугой с моментом сейчас">
+            <line class="ax" x1="10" y1="140" x2="620" y2="140"/>
+            <line class="now" x1="590" y1="115" x2="590" y2="165"/>
+            <text class="tn" x="590" y="186" text-anchor="middle">сейчас</text>
+            <text class="tm" x="14" y="186">прошлое</text>
+            <path class="arc" d="M170 122 Q380 -20 584 118" pathLength="100"/>
+            <path class="arcH" d="M566 106 L586 122 L590 96"/>
+            <circle class="dt" cx="170" cy="140" r="13"/>
+            <text class="ta" x="380" y="36" text-anchor="middle">важно сейчас</text>
+          </svg>
+          <p><b>I've eaten.</b> Я уже поел, сейчас я сыт.</p>
+        </div>
+        <div class="tlc">
+          <span class="mono">Без have · просто факт</span>
+          <svg viewBox="0 0 640 190" role="img" aria-label="Действие в прошлом без связи с моментом сейчас">
+            <line class="ax" x1="10" y1="140" x2="620" y2="140"/>
+            <line class="now" x1="590" y1="115" x2="590" y2="165"/>
+            <text class="tn" x="590" y="186" text-anchor="middle">сейчас</text>
+            <text class="tm" x="14" y="186">прошлое</text>
+            <line class="gap" x1="200" y1="140" x2="560" y2="140"/>
+            <circle class="dt" cx="170" cy="140" r="13"/>
+            <text class="tl1" x="170" y="100" text-anchor="middle">в два часа</text>
+            <text class="tg" x="390" y="100" text-anchor="middle">связи с сегодня нет</text>
+          </svg>
+          <p><b>I ate at two.</b> Я поел в два часа. Просто факт.</p>
+        </div>
+      </div>
+      <div class="cheat">
+        <div class="yes"><h3>С have</h3><ul>
+          <li><b>for, since</b><span>столько-то времени, с какого-то момента, и до сих пор</span></li>
+          <li><b>ever</b><span>когда-нибудь</span></li>
+          <li><b>never</b><span>никогда</span></li>
+          <li><b>three times</b><span>сколько раз за всю жизнь</span></li>
+          <li><b>How long…?</b><span>Как давно…?</span></li>
+        </ul></div>
+        <div><h3>Без have</h3><ul>
+          <li><b>yesterday</b><span>вчера</span></li>
+          <li><b>last week, last year</b><span>на прошлой неделе, в прошлом году</span></li>
+          <li><b>two days ago</b><span>два дня назад</span></li>
+          <li><b>in 2019, at two</b><span>в 2019 году, в два часа</span></li>
+          <li><b>When…?</b><span>Когда…?</span></li>
+        </ul></div>
+      </div>
+      <p class="note"><b>For бывает и без have</b>, если история уже закончилась. I worked there for three years. Я работал там три года, а потом ушёл.</p>
+    </div>
+  </section>
+
+  <section class="floor light" id="train">
+    <div class="in">
+      <div class="fhead"><h2 class="d">Тренажёр</h2><p>30 ситуаций. Выберите, как сказать фразу, и послушайте, как она звучит.</p></div>
+      <div class="card" id="quiz" aria-live="polite"></div>
+    </div>
+  </section>
+
+
+  <section class="cta">
+    <div class="in">
+      <h3 class="d">Бесплатный чекап по временам</h3>
+      <p>Have, это одна из пяти тем, на которых чаще всего ломается речь. Чекап покажет, где ваше слабое место. Он и другие тренажёры бесплатные, забрать их можно в телеграм-канале BezUchebnika. Там же я публикую приглашения на открытые уроки.</p>
+      <p><a href="https://t.me/BezUchebnika/155" target="_blank" rel="noopener">Как получить чекап и тренажёры ↗</a></p>
+    </div>
+  </section>
+</div>
+
+<script>
+/* Ссылка на видео: вставить, когда видео выйдет. Пока пусто, блок скрыт. */
+const VIDEO = 'https://youtu.be/UQp7Q3I7azc';
+/* Записи Артёма: {id: 'audio/id.mp3'} */
+const AUDIO = {};
+for(let i=0;i<30;i++) AUDIO['q'+i]='audio/v2/q'+i+'.mp3';
+for(let k=0;k<5;k++){ AUDIO['d'+k+'_q']='audio/d'+k+'_q.mp3'; AUDIO['d'+k+'_a']='audio/d'+k+'_a.mp3'; }
+window.addEventListener('load',()=>{ const k=Object.keys(AUDIO); let i=0; (function n(){ if(i<k.length){ clip(k[i++]); setTimeout(n,60); } })(); });
+
+/* [ситуация, фраза по-русски, правильно, неправильно, почему] */
+const Q = [
+ ['Коллега спрашивает, как прошёл вчерашний день.','Я вчера много работал.',"I worked a lot yesterday.","I've worked a lot yesterday.",'Есть «вчера», значит, без have.'],
+ ['Рассказываете о поездках.','В прошлом году я был в Риме.',"I was in Rome last year.","I've been to Rome last year.",'Есть «в прошлом году», значит, без have.'],
+ ['Рассказываете, как познакомились с женой.','Мы познакомились пять лет назад.',"We met five years ago.","We've met five years ago.",'Есть «назад», ago. С ним have не бывает.'],
+ ['Друг спрашивает, во сколько вы обедали.','Я поел в два часа.',"I ate at two.","I've eaten at two.",'Есть точное время, значит, без have.'],
+ ['Друг зовёт на фильм, а вы его видели.','Я смотрел его в субботу.',"I saw it on Saturday.","I've seen it on Saturday.",'Названо, когда: в субботу. Значит, без have.'],
+ ['Встречаете гостя.','Когда вы приехали?',"When did you arrive?","When have you arrived?",'Вопрос «когда?» сам спрашивает про момент в прошлом. Have с ним не ставят.'],
+ ['Рассказываете о прошлой работе, оттуда вы ушли.','Я работал там три года.',"I worked there for three years.","I've worked there for three years.",'История закончилась, связи с сегодня нет. Значит, без have.'],
+ ['Рассказываете о детстве.','В детстве я жил в Москве.',"I lived in Moscow as a child.","I've lived in Moscow as a child.",'Детство закончилось, это просто факт из прошлого.'],
+ ['Подруга хвалит вашу куртку.','Я купила её в Испании.',"I bought it in Spain.","I've bought it in Spain.",'Вы рассказываете детали, где купили. Это факт из прошлого.'],
+ ['Рассказываете общему знакомому.','Вчера я видел его в кафе.',"I saw him at a café yesterday.","I've seen him at a café yesterday.",'Есть «вчера», значит, без have.'],
+ ['Рассказываете о переезде.','Мы переехали сюда в 2020 году.',"We moved here in 2020.","We've moved here in 2020.",'Есть год, значит, без have.'],
+ ['Рассказываете, как начали учить язык.','Я начал учить английский два года назад.',"I started learning English two years ago.","I've started learning English two years ago.",'Есть «назад», значит, без have.'],
+ ['Мама спрашивает, когда вы сделали уроки.','Я сделал их после школы.',"I did it after school.","I've done it after school.",'Мама спросила «когда?». Ответ про момент, значит, без have.'],
+ ['В понедельник коллега спрашивает про выходные.','На выходных я ходил в кино.',"I went to the movies on the weekend.","I've gone to the movies on the weekend.",'Выходные прошли, это история из прошлого.'],
+ ['Рассказываете об отпуске, он уже закончился.','Мы много плавали.',"We swam a lot.","We've swum a lot.",'Отпуск закончился, связи с сегодня нет.'],
+ ['Новый знакомый спрашивает о работе.','Я работаю здесь уже три года.',"I've worked here for three years.","I worked here for three years.",'Вы всё ещё здесь работаете. Связь с сегодня есть, значит, have.'],
+ ['Рассказываете о друге.','Я знаю его десять лет.',"I've known him for ten years.","I knew him for ten years.",'Вы знаете его до сих пор, значит, have.'],
+ ['Рассказываете о квартире.','Мы живём здесь с 2020 года.',"We've lived here since 2020.","We lived here since 2020.",'Since, это точка отсчёта, от неё и до сегодня. Значит, have.'],
+ ['Вас спрашивают о семье.','Мы женаты уже пять лет.',"We've been married for five years.","We were married for five years.",'Вы женаты до сих пор. Без have прозвучит, будто вы уже развелись.'],
+ ['Рассказываете о своём английском.','Я учу английский уже три года.',"I've studied English for three years.","I studied English for three years.",'Вы учите до сих пор, значит, have. Можно и I\'ve been studying.'],
+ ['Разговор о путешествиях.','Я никогда не был в Японии.',"I've never been to Japan.","I never went to Japan.",'Опыт за всю жизнь до сегодня. Значит, have.'],
+ ['Спрашиваете нового знакомого.','Вы когда-нибудь были в Лондоне?',"Have you ever been to London?","Were you ever in London?",'Вопрос про опыт за всю жизнь, со словом ever. Значит, have.'],
+ ['Хвалите любимый город.','Я был в Париже три раза.',"I've been to Paris three times.","I was in Paris three times.",'Счёт за всю жизнь на сегодня, значит, have.'],
+ ['Говорите о любимом фильме.','Я смотрел этот фильм пять раз.',"I've seen this movie five times.","I saw this movie five times.",'Сколько раз за всю жизнь, значит, have.'],
+ ['В ресторане вам предлагают суши.','Я никогда не пробовал суши.',"I've never tried sushi.","I never tried sushi.",'Опыт до сегодняшнего дня, значит, have.'],
+ ['Спрашиваете друга-путешественника.','Сколько раз вы были в Испании?',"How many times have you been to Spain?","How many times were you in Spain?",'Счёт за всю жизнь на сегодня, значит, have.'],
+ ['Встречаете старого друга.','Я сто лет тебя не видел!',"I haven't seen you for ages!","I didn't see you for ages!",'Не видел до самого сегодняшнего дня. Значит, have.'],
+ ['Рассказываете о сестре.','Она работает учителем с 2015 года.',"She's worked as a teacher since 2015.","She worked as a teacher since 2015.",'Since и до сих пор, значит, have.'],
+ ['Рассказываете о лучшей подруге.','Мы дружим со школы.',"We've been friends since school.","We were friends since school.",'Дружите до сих пор, значит, have.'],
+ ['Рассказываете о родном городе.','Я живу здесь всю жизнь.',"I've lived here all my life.","I lived here all my life.",'Живёте до сих пор. Без have прозвучит, будто вы уже уехали.']
+];
+
+/* диалоги: [вопрос по-русски, вопрос по-английски, ответ по-русски, правильно, неправильно, почему] */
+const D = [
+ ['Вы когда-нибудь были в Лондоне?',"Have you ever been to London?",'Да, ездил в прошлом году.',"Yes, I went there last year.","Yes, I've been there last year.",'Вопрос был про опыт, поэтому с have. А в ответе появилась деталь, «в прошлом году», и have пропадает.'],
+ ['Ты когда-нибудь смотрел «Интерстеллар»?',"Have you ever seen Interstellar?",'Да, в кино пару лет назад.',"Yes, I saw it at the movies a couple of years ago.","Yes, I've seen it at the movies a couple of years ago.",'В ответе есть «назад», значит, без have.'],
+ ['Вы когда-нибудь пробовали паэлью?',"Have you ever tried paella?",'Да, в Валенсии прошлым летом.',"Yes, I tried it in Valencia last summer.","Yes, I've tried it in Valencia last summer.",'В ответе есть «прошлым летом», значит, без have.'],
+ ['Как давно вы здесь работаете?',"How long have you worked here?",'Я пришёл сюда в 2021 году.',"I came here in 2021.","I've come here in 2021.",'Вопрос про «до сих пор», поэтому с have. А в ответе год, значит, без have.'],
+ ['Вы когда-нибудь теряли паспорт?',"Have you ever lost your passport?",'Да, три года назад в аэропорту.',"Yes, I lost it at the airport three years ago.","Yes, I've lost it at the airport three years ago.",'В ответе есть «назад», значит, без have.']
+];
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* озвучка */
+const canSpeak='speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+let voice=null;
+function pickVoice(){ if(!canSpeak) return; const vs=speechSynthesis.getVoices();
+  const pref=['Samantha','Google US English','Microsoft Aria','Microsoft Jenny','Alex','Aaron'];
+  voice=pref.map(n=>vs.find(v=>v.name.indexOf(n)===0)).find(Boolean)||vs.find(v=>v.lang==='en-US')||vs.find(v=>/^en/i.test(v.lang))||null; }
+if(canSpeak){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+const CLIPS={};
+function clip(id){ if(!CLIPS[id]){ const a=new Audio(AUDIO[id]); a.preload='auto'; CLIPS[id]=a; } return CLIPS[id]; }
+let cur=null;
+function tts(text,btn){ if(!canSpeak) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=.9; if(voice) u.voice=voice;
+  if(btn){ btn.classList.add('on'); u.onend=u.onerror=()=>btn.classList.remove('on'); } speechSynthesis.speak(u); }
+function speak(id,text,btn){
+  if(AUDIO[id]){ try{ if(cur) cur.pause(); cur=clip(id); cur.currentTime=0; if(btn){btn.classList.add('on'); cur.onended=()=>btn.classList.remove('on');}
+    const p=cur.play(); if(p&&p.catch) p.catch(()=>{ if(btn) btn.classList.remove('on'); tts(text,btn); }); }catch(e){ tts(text,btn); } return; }
+  tts(text,btn);
+}
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke-linecap="round"/></svg>';
+
+/* тренажёр */
+let order=[], qi=0, score=0, misses=[];
+function start(list){ order=shuffle(list||Q.map((_,i)=>i)); qi=0; score=0; misses=[]; render(); }
+function render(){
+  const box=document.getElementById('quiz');
+  if(qi>=order.length){
+    const n=order.length;
+    box.innerHTML=`<span class="mono">Результат</span>
+      <div class="score">${score}<span>/${n}</span></div>
+      <p>${score===n?'Без единой ошибки. Формула у вас работает.':score>=n*.8?'Отличный результат. Посмотрите фразы, где была ошибка.':'Повторите фразы ниже и пройдите их ещё раз.'}</p>
+      ${misses.length?`<div class="misses">${misses.map(i=>`<div><b>${esc(Q[i][2])}</b><span>${esc(Q[i][1])}</span></div>`).join('')}</div>`:''}
+      <div class="row">${misses.length?'<button class="btn primary" id="rep">Повторить мои ошибки</button>':''}<button class="btn${misses.length?'':' primary'}" id="again">Пройти заново</button></div>`;
+    const m=misses.slice(); const r=box.querySelector('#rep'); if(r) r.onclick=()=>start(m);
+    box.querySelector('#again').onclick=()=>start(); return;
+  }
+  const i=order[qi], q=Q[i];
+  const opts=shuffle([q[2],q[3]]);
+  box.innerHTML=`<div class="qtop"><span class="mono">${qi+1} из ${order.length}</span><span class="mono">Верно: ${score}</span></div>
+    <div class="bar"><i style="width:${qi/order.length*100}%"></i></div>
+    <span class="scene">${esc(q[0])}</span>
+    <div class="qru">«${esc(q[1])}»</div>
+    <div class="opts">${opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+    <div id="fb"></div>`;
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const ok=b.dataset.o===q[2];
+    if(ok) score++; else misses.push(i);
+    box.querySelectorAll('.opt').forEach(x=>{ x.disabled=true; if(x.dataset.o===q[2]) x.classList.add('right'); else if(x===b) x.classList.add('wrong'); });
+    const fb=document.getElementById('fb'); fb.className='fb '+(ok?'ok':'no');
+    fb.innerHTML=`<span class="fbl">${ok?'Верно':'Не совсем'}</span><p>${esc(q[4])}</p>
+      <div class="row" style="margin-top:6px"><button class="btn primary" id="next">${qi+1<order.length?'Дальше':'Результат'}</button><button class="say" id="sq" aria-label="Послушать">${ICON}</button></div>`;
+    const sq=document.getElementById('sq'); sq.onclick=()=>speak('q'+i,q[2],sq); speak('q'+i,q[2],sq);
+    const nx=document.getElementById('next'); nx.focus({preventScroll:true}); nx.onclick=()=>{qi++; render();};
+  });
+}
+
+/* диалоги */
+function renderDialogs(){
+  const wrap=document.getElementById('dlgs'); wrap.innerHTML='';
+  D.forEach((d,di)=>{
+    const el=document.createElement('div'); el.className='dlg';
+    el.innerHTML=`<span class="mono">Диалог ${di+1}</span>
+      <div class="line"><span class="who">Вопрос</span><div class="row"><span class="ru" style="flex:1;min-width:0"><b style="font-weight:600">${esc(d[1])}</b><br><span style="color:var(--muted);font-size:15px">${esc(d[0])}</span></span><button class="say qs" aria-label="Послушать вопрос">${ICON}</button></div></div>
+      <div class="line"><span class="who">Ответ</span><span class="ru">${esc(d[2])}</span>
+        <div class="opts">${shuffle([d[3],d[4]]).map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+        <div class="fbx"></div></div>`;
+    const qs=el.querySelector('.qs'); qs.onclick=()=>speak('d'+di+'_q',d[1],qs);
+    el.querySelectorAll('.opt').forEach(btn=>btn.onclick=()=>{
+      const ok=btn.dataset.o===d[3];
+      el.querySelectorAll('.opt').forEach(x=>{ x.disabled=true; if(x.dataset.o===d[3]) x.classList.add('right'); else if(x===btn) x.classList.add('wrong'); });
+      const fb=el.querySelector('.fbx'); fb.className='fb '+(ok?'ok':'no');
+      fb.innerHTML=`<span class="fbl">${ok?'Верно':'Не совсем'}</span><div class="row"><p style="flex:1;min-width:0">${esc(d[5])}</p><button class="say" aria-label="Послушать ответ">${ICON}</button></div>`;
+      const s2=fb.querySelector('.say'); s2.onclick=()=>speak('d'+di+'_a',d[3],s2); speak('d'+di+'_a',d[3],s2);
+    });
+    wrap.appendChild(el);
+  });
+}
+
+document.querySelectorAll('[data-video]').forEach(a=>{ if(VIDEO){ a.href=VIDEO; } else { a.addEventListener('click',e=>e.preventDefault()); } });
+start();
+</script>
+
+
+<script data-goatcounter="https://bezuchebnika.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
